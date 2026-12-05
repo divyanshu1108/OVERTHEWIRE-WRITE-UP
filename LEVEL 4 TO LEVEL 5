@@ -1,26 +1,24 @@
-LOG 
+
+Log in to the server using the password obtained from Level 3:
 ssh bandit4@bandit.labs.overthewire.org -p 2220
 
-ENTER PASS YOU GET FROM LEVEL 3 --- LEVEL 4
+Check the contents of the directory:
+ls -la
 
-use    ls -la
-
-you will many files named in order like
+You will see several files named in sequence, such as:
 -file00
 -file01
-you remeber when you see - or -- we use ./-(filename)
-use  cat ./-(filename)
-test on every file 
-YOU WILL SEE MANY HAVE BINARY TRASH 
-AND ONLY ONE HAVE READABLE TEXT 
-THAT IS ONLY THE PASS OF THIS LEVEL 4
+-file02
+...
 
+Method 1: Check Files Manually
+Remember that when a filename starts with a dash (-), you must prefix it with ./ so the shell does not treat it as a command flag:
+cat ./-(filename)
 
-METHOD 2 
+Test each file one by one. Most of them will output unreadable binary data (garbage characters), while only one contains human-readable text. That is the password for Level 5.
 
+Method 2: Use the file Command (Faster)
+After running ls -la, you can inspect all files in the directory at once:
+file ./*
 
-
-AFTER USING ls -la
-
-you can type file./*
-this will tell you in order which file has binary or have readable text
+This tells you which files contain binary data and which one contains ASCII/readable text, allowing you to cat only the right file.
