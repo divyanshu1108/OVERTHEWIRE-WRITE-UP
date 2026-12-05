@@ -1,1 +1,29 @@
 
+Log in to the server using the password obtained from Level 4
+ssh bandit5@bandit.labs.overthewire.org -p 2220
+
+List the contents of your home directory and move into the inhere folder
+ls -la
+cd inhere
+
+Like a file name like 
+maybehere01
+maybehere02
+maybehere02
+.
+.
+.
+maybehere19
+
+The password is stored in a any file name mentioned above
+- Human-readable
+- 1033 bytes in size
+- Not executable
+
+Use the find command to locate the exact file automatically
+find . -type f -size 1033c 
+
+always rem pass of every level has size 1033 bytes 
+thats the core info to solve this question
+
+
