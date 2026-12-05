@@ -1,15 +1,19 @@
-login 
+
+Log in to the server using the password obtained from Level 2:
 ssh bandit3@bandit.labs.overthewire.org -p 2220
-in this when you use 
-ls -la 
 
-you will get a directory 
-directory means it is a file and another file is must inside it 
+List the contents of your directory:
+ls -la
 
-so use   cd (name of file)  
+You will see a directory (folder) named "inhere". A directory is a container that holds other files and folders. 
 
-TO  GO INSIDE THE FILE
+Move into the directory using the cd (change directory) command:
+cd (directory_name)
 
-THEN USE cat (filename) 
+Once inside, list all files—including hidden ones starting with a dot (.):
+ls -la
 
-AND YOU WILL GET THE PASS
+Step 4: Read the Password
+Display the contents of the hidden file to get the password for Level 4
+
+cat (filename)
